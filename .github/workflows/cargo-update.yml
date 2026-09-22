@@ -26,7 +26,8 @@ jobs:
         with:
           # PAT (not GITHUB_TOKEN): PRs opened with GITHUB_TOKEN need manual
           # workflow approval, which would starve CI and the auto-merge gate.
-          token: ${{ secrets.CARGO_UPDATE_TOKEN }}
+          # Falls back to GITHUB_TOKEN only so the guard below can explain.
+          token: ${{ secrets.CARGO_UPDATE_TOKEN != '' && secrets.CARGO_UPDATE_TOKEN || github.token }}
           submodules: false
           fetch-depth: 0
 
